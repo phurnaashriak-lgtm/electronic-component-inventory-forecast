@@ -1,0 +1,50 @@
+"""
+config.py - central place for file names, simulation settings and ALL assumptions.
+Change values here; no need to touch the analysis code.
+"""
+# ---------------- files ---------------
+DATA_FILE = "lab_store_ledger.csv"
+RECOMMENDATION_FILE = "reorder_recommendations.csv"
+METRICS_FILE = "model_metrics.csv"
+OUTPUT_DIR = "outputs"
+# ---------------- simulation (generate_dataset.py only) ---------------
+SEED = 277
+START_DATE = "2025-11-01"
+END_DATE = "2026-10-31"
+# Assumed academic calendar (edit to match your college calendar)
+PEAK_PERIODS = [("2026-03-23", "2026-05-02"),     # even-semester lab exams / projects
+                ("2026-09-21", "2026-10-31")]     # odd-semester lab exams / projects
+VACATION_PERIODS = [("2026-05-11", "2026-06-14")]  # summer break
+# component_code: nominal daily rate, opening stock, lead time, store's own min level / batch
+COMPONENTS = {
+    "RES-1K":    {"name": "Resistor 1k ohm",        "daily_rate": 14.0, "start_stock": 900, "lead_time": 5,
+        "min_level": 350, "batch": 1000},
+    "RES-10K":   {"name": "Resistor 10k ohm",       "daily_rate": 11.0, "start_stock": 800, "lead_time": 5,
+        "min_level": 300, "batch": 800},
+    "CAP-100NF": {"name": "Capacitor 100 nF",       "daily_rate": 8.0,  "start_stock": 500, "lead_time": 7,
+        "min_level": 250, "batch": 600},
+    "CAP-10UF":  {"name": "Electrolytic cap 10 uF", "daily_rate": 5.0,  "start_stock": 300, "lead_time": 7,
+        "min_level": 160, "batch": 400},
+    "LED-RED":   {"name": "LED red 5 mm",           "daily_rate": 6.0,  "start_stock": 400, "lead_time": 4,
+        "min_level": 120, "batch": 400},
+    "BC547":     {"name": "Transistor BC547",       "daily_rate": 3.5,  "start_stock": 250, "lead_time": 6,
+        "min_level": 100, "batch": 250},
+    "1N4007":    {"name": "Diode 1N4007",           "daily_rate": 3.0,  "start_stock": 220, "lead_time": 6,
+        "min_level": 90,  "batch": 250},
+    "LM741":     {"name": "Op-amp LM741",           "daily_rate": 1.6,  "start_stock": 120, "lead_time": 10,
+        "min_level": 55,  "batch": 120},
+    "NE555":     {"name": "Timer NE555",            "daily_rate": 1.8,  "start_stock": 120, "lead_time": 10,
+        "min_level": 55,  "batch": 120},
+    "IC-7400":   {"name": "Logic IC 7400",          "daily_rate": 1.2,  "start_stock": 90,  "lead_time": 12,
+        "min_level": 50,  "batch": 100},
+    "ARD-UNO":   {"name": "Arduino Uno board",      "daily_rate": 0.5,  "start_stock": 30,  "lead_time": 14,
+        "min_level": 14,  "batch": 25},
+    "BRD-830":   {"name": "Breadboard 830 pt",      "daily_rate": 0.7,  "start_stock": 40,  "lead_time": 8,
+        "min_level": 15,  "batch": 30},
+}
+# ---------------- forecasting & reorder assumptions ---------------
+TEST_DAYS = 60            # last 60 days kept aside to test models on unseen data
+FORECAST_DAYS = 30        # horizon forecast beyond the last date in the data
+MA_WINDOW = 28            # moving-average window (days)
+SERVICE_Z = 1.65          # z-score for ~95 % service level
+REVIEW_DAYS = 30          # order enough to cover lead time + this many day
